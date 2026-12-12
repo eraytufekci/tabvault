@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TabVault — 100% Local Tab &amp; Session Manager (Backup, Restore, Excel &amp; CSV)</title>
+  <meta name="description" content="Save, restore, and auto-backup browser tab sessions 100% locally. Automatic crash recovery, duplicate tab cleaner, styled Excel (.xlsx), CSV, Markdown &amp; JSON backup. Zero cloud, zero subscriptions." />
+  <link rel="icon" type="image/png" href="assets/icon128.png" />
+  <style>
+    :root {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-2: #1e293b;
+      --border: #293548;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #6366f1;
+      --accent-2: #818cf8;
+      --cyan: #38bdf8;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at 12% 10%, rgba(99, 102, 241, 0.2), transparent 45%),
+                  radial-gradient(circle at 88% 20%, rgba(56, 189, 248, 0.14), transparent 40%),
+                  var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    .container { max-width: 1060px; margin: 0 auto; padding: 0 22px; }
+    nav {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 20px 0; border-bottom: 1px solid rgba(41, 53, 72, 0.7);
+    }
+    .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--text); font-weight: 800; font-size: 20px; }
+    .brand img { width: 38px; height: 38px; border-radius: 10px; }
+    .nav-links { display: flex; gap: 20px; align-items: center; }
+    .nav-links a { color: var(--muted); text-decoration: none; font-weight: 600; font-size: 14px; }
+    .nav-links a:hover { color: var(--text); }
+    .hero { padding: 64px 0 42px; text-align: center; }
+    .pill {
+      display: inline-block; padding: 6px 14px; border-radius: 999px;
+      background: rgba(99, 102, 241, 0.15); border: 1px solid rgba(99, 102, 241, 0.45);
+      color: #c7d2fe; font-size: 13px; font-weight: 700; margin-bottom: 18px;
+    }
+    h1 { font-size: clamp(32px, 5vw, 52px); line-height: 1.12; margin: 0 0 18px; letter-spacing: -0.02em; }
+    .hero p { max-width: 680px; margin: 0 auto 28px; color: var(--muted); font-size: 18px; }
+    .cta-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-bottom: 36px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 13px 22px; border-radius: 11px; font-weight: 700; font-size: 15px;
+      text-decoration: none; transition: transform 0.12s ease, opacity 0.15s ease;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary { background: linear-gradient(135deg, #6366f1, #8b5cf6); color: #fff; }
+    .btn-secondary { background: var(--surface-2); border: 1px solid var(--border); color: var(--text); }
+    .hero-img {
+      width: 100%; max-width: 960px; border-radius: 18px;
+      border: 1px solid var(--border); box-shadow: 0 24px 60px rgba(2, 6, 23, 0.65);
+    }
+    section { padding: 48px 0; }
+    h2 { font-size: 30px; text-align: center; margin: 0 0 12px; }
+    .sub { text-align: center; color: var(--muted); max-width: 640px; margin: 0 auto 32px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 18px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 24px;
+    }
+    .card h3 { margin: 0 0 8px; font-size: 18px; }
+    .card p { margin: 0; color: var(--muted); font-size: 14.5px; }
+    .pricing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 22px; max-width: 820px; margin: 0 auto; }
+    .card.pro { border-color: var(--accent); box-shadow: 0 0 0 1px rgba(99, 102, 241, 0.35); }
+    .price { font-size: 36px; font-weight: 800; margin: 10px 0 4px; }
+    .price span { font-size: 15px; font-weight: 600; color: var(--muted); }
+    ul.check { list-style: none; padding: 0; margin: 18px 0 24px; display: flex; flex-direction: column; gap: 10px; }
+    ul.check li { position: relative; padding-left: 22px; font-size: 14.5px; color: #e2e8f0; }
+    ul.check li::before { content: "✓"; position: absolute; left: 0; color: var(--cyan); font-weight: 800; }
+    .studio { border-top: 1px solid var(--border); padding: 36px 0; text-align: center; }
+    .studio-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 14px; }
+    .studio-links a {
+      padding: 7px 14px; border-radius: 999px; background: var(--surface);
+      border: 1px solid var(--border); color: #cbd5e1; text-decoration: none; font-size: 13px; font-weight: 600;
+    }
+    .studio-links a:hover { border-color: var(--accent-2); color: #fff; }
+    footer { padding: 26px 0 40px; text-align: center; color: var(--muted); font-size: 13px; }
+    footer a { color: var(--accent-2); text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <nav>
+      <a class="brand" href="./">
+        <img src="assets/icon128.png" alt="TabVault icon" />
+        TabVault
+      </a>
+      <div class="nav-links">
+        <a href="#features">Features</a>
+        <a href="#pricing">Pricing</a>
+        <a href="privacy.html">Privacy</a>
+      </div>
+    </nav>
+
+    <header class="hero">
+      <div class="pill">100% Local • Zero Cloud • No Subscription • Zero New Tab Takeover</div>
+      <h1>Never Lose Your Browser Tabs Again.</h1>
+      <p>
+        TabVault saves, restores, and automatically backs up your open browser sessions 100% locally.
+        Built as a fast, private alternative to bloated subscriptions and cloud tab managers.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#pricing">Get TabVault Pro — $12.99 One-Time</a>
+        <a class="btn btn-secondary" href="#features">Explore Features</a>
+      </div>
+      <img class="hero-img" src="assets/screenshot-hero-1280x800.png" alt="TabVault Local Tab and Session Manager preview" />
+    </header>
+
+    <section id="features">
+      <h2>Built for Speed, Reliability &amp; Zero Lock-In</h2>
+      <p class="sub">Everything stays strictly inside your browser — no accounts, no remote servers, and no hijacking your New Tab page.</p>
+      <div class="grid-3">
+        <div class="card">
+          <h3>Automatic Crash Snapshots</h3>
+          <p>Quietly snapshots your open windows every 10 minutes whenever tabs change. Restore everything in one click after an accidental close or crash.</p>
+        </div>
+        <div class="card">
+          <h3>1-Click Duplicate Cleaner</h3>
+          <p>Detects exact duplicate tabs across all open windows and closes extras while keeping your pinned and active tabs untouched.</p>
+        </div>
+        <div class="card">
+          <h3>Styled Excel (.xlsx) &amp; CSV</h3>
+          <p>Export any session — or your entire TabVault library — to multi-sheet Excel workbooks with Top Domains summary, UTF-8 CSV, or Markdown checklists.</p>
+        </div>
+        <div class="card">
+          <h3>Portable JSON &amp; HTML Backups</h3>
+          <p>Never fear a browser reset or profile switch. Export Netscape Bookmarks HTML or full JSON vault backups and restore cleanly on any machine.</p>
+        </div>
+        <div class="card">
+          <h3>Workspaces &amp; Selective Picker</h3>
+          <p>Tag sessions into Work, Research, or Personal workspaces and pick exact tabs to restore or export without opening clutter.</p>
+        </div>
+        <div class="card">
+          <h3>Instant Local Search</h3>
+          <p>Find any saved tab in milliseconds across titles, URLs, domains, and workspaces — completely offline.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="pricing">
+      <h2>Simple, Honest Pricing</h2>
+      <p class="sub">Generous Free core forever. Upgrade once if you want Excel workbooks, 50 crash snapshots, Workspaces, and portable JSON backups.</p>
+      <div class="pricing-grid">
+        <div class="card">
+          <h3>TabVault Free</h3>
+          <div class="price">$0 <span>forever</span></div>
+          <ul class="check">
+            <li>Save &amp; restore unlimited manual tab sessions</li>
+            <li>Last 5 automatic crash recovery snapshots</li>
+            <li>1-click Duplicate Tab Cleaner</li>
+            <li>Instant search across all saved sessions</li>
+            <li>Copy Markdown checklist, plain URLs &amp; UTF-8 CSV</li>
+          </ul>
+          <a class="btn btn-secondary" style="width:100%;" href="#features">Free in Browser Stores</a>
+        </div>
+        <div class="card pro">
+          <h3>TabVault Pro</h3>
+          <div class="price">$12.99 <span>one-time lifetime</span></div>
+          <ul class="check">
+            <li>Everything in Free, forever</li>
+            <li>Styled single &amp; multi-sheet Excel (.xlsx) exports</li>
+            <li>50 automatic crash snapshots (multi-day safety)</li>
+            <li>Custom Workspaces &amp; Selective Tab Picker</li>
+            <li>Netscape Bookmarks HTML &amp; Full JSON Backup/Restore</li>
+            <li>Activate on up to 5 browsers (Chrome, Edge &amp; Firefox)</li>
+          </ul>
+          <a class="btn btn-primary" style="width:100%;" href="mailto:eray.tufekci@hotmail.com?subject=TabVault%20Pro">Pro Checkout Launching Shortly</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="studio">
+      <h3>More 100% Local Tools by ErAI Studio</h3>
+      <div class="studio-links">
+        <a href="https://eraytufekci.github.io/mailtop/">MailTop (Gmail Newest First)</a>
+        <a href="https://eraytufekci.github.io/chronovault/">ChronoVault (History &amp; Bookmarks Export)</a>
+        <a href="https://eraytufekci.github.io/chatvault/">ChatVault (AI Chat Exporter)</a>
+        <a href="https://eraytufekci.github.io/tablevault/">TableVault (Web Table to Excel)</a>
+        <a href="https://eraytufekci.github.io/tubevault/">TubeVault (YouTube Transcript Exporter)</a>
+        <a href="https://eraytufekci.github.io/themescout/">ThemeScout (Shopify Theme Search)</a>
+      </div>
+    </section>
+
+    <footer>
+      <p>© 2026 ErAI Studio • <a href="privacy.html">Privacy Policy</a> • Support: <a href="mailto:eray.tufekci@hotmail.com">eray.tufekci@hotmail.com</a></p>
+    </footer>
+  </div>
+</body>
+</html>
